@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* ============================================================================
+ * Centralized Design System Tokens
+ * Reference Direction: Tactile Architectural Minimalism (Warm Alabaster,
+ * Deep Charcoal Ink, Precision Grid, Cobalt & Amber Hardware Accents)
+ * ============================================================================ */
+
+:root {
+  /* Core Canvas & Surfaces */
+  --color-bg-canvas: #f3f2ef;
+  --color-bg-header-scrolled: rgba(243, 242, 239, 0.94);
+  --color-bg-subtle: #eceae5;
+  --color-bg-surface: #faf9f6;
+  --color-bg-elevated: #ffffff;
+  --color-bg-stone: #eae7e0;
+  --color-bg-dark: #1f1e1c;
+  --color-bg-dark-elevated: #2a2825;
+
+  /* Ink & Typography Colours */
+  --color-text-primary: #1f1e1c;
+  --color-text-secondary: #4e4c47;
+  --color-text-muted: #76736d;
+  --color-text-inverse: #f7f6f3;
+  --color-text-inverse-muted: #b8b5ae;
+
+  /* Brand & Hardware Accents (Harmonized with Logo & Reference) */
+  --color-accent-primary: #242220;
+  --color-accent-primary-hover: #141312;
+  --color-accent-cobalt: #1d44b8;
+  --color-accent-cobalt-soft: rgba(29, 68, 184, 0.11);
+  --color-accent-amber: #e48a17;
+  --color-accent-amber-soft: rgba(228, 138, 23, 0.12);
+
+  /* Semantic Status Colours */
+  --color-success: #2a6f4e;
+  --color-success-soft: rgba(42, 111, 78, 0.1);
+  --color-warning: #9c5b14;
+  --color-warning-soft: rgba(156, 91, 20, 0.1);
+  --color-danger: #a8322d;
+  --color-danger-soft: rgba(168, 50, 45, 0.1);
+
+  /* Hairline Borders & Dividers */
+  --color-border-subtle: #e4e1d9;
+  --color-border-default: #d6d2c8;
+  --color-border-strong: #b8b3a8;
+  --color-border-dark: #35332f;
+
+  /* Subtle Tactile Shadows */
+  --shadow-xs: 0 1px 2px rgba(24, 23, 20, 0.04);
+  --shadow-sm: 0 2px 8px rgba(24, 23, 20, 0.04), 0 1px 2px rgba(24, 23, 20, 0.03);
+  --shadow-md: 0 10px 30px -10px rgba(24, 23, 20, 0.08), 0 2px 6px rgba(24, 23, 20, 0.03);
+  --shadow-tactile: 0 18px 40px -18px rgba(24, 23, 20, 0.12);
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 9999px;
+
+  /* Layout & Spacing */
+  --container-max: 78rem;
+  --section-py-sm: 4rem;
+  --section-py-md: 5.5rem;
+  --section-py-lg: 7rem;
+
+  /* Motion Durations */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-reveal: 450ms;
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans:
+    var(--font-sans-loaded), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-mono-loaded), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--color-bg-canvas);
+  --color-subtle: var(--color-bg-subtle);
+  --color-surface: var(--color-bg-surface);
+  --color-elevated: var(--color-bg-elevated);
+  --color-stone: var(--color-bg-stone);
+  --color-ink: var(--color-text-primary);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-ink-muted: var(--color-text-muted);
+  --color-cobalt: var(--color-accent-cobalt);
+  --color-amber: var(--color-accent-amber);
+  --color-hairline: var(--color-border-subtle);
+  --color-hairline-strong: var(--color-border-default);
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Accessible Focus States */
+:focus-visible {
+  outline: 2px solid var(--color-accent-cobalt);
+  outline-offset: 3px;
+}
+
+/* Subtle Architectural Grid Pattern (Matches Reference Background Texture) */
+.bg-architectural-grid {
+  background-color: var(--color-bg-canvas);
+  background-image:
+    linear-gradient(to right, rgba(31, 30, 28, 0.036) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 30, 28, 0.036) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-architectural-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(31, 30, 28, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 30, 28, 0.028) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(29, 68, 184, 0.15);
+  color: var(--color-text-primary);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
